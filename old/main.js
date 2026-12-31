@@ -402,7 +402,7 @@ function draw_map_object(canvas, ctx, item, rotate) {
     ctx.fillStyle = calcMapObjectColor(item)
     ctx.lineWidth = 1;
     ctx.strokeStyle = '#000';
-    ctx.font = 'bold 18pt Icons'
+    ctx.font = '24pt Icons'
     ctx.textBaseline = 'middle'
     ctx.textAlign = 'center'
 
@@ -414,16 +414,32 @@ function draw_map_object(canvas, ctx, item, rotate) {
         s = '6'
     else if (item['icon'] == 'capture_zone')
         s = '7'
-    else if (item['icon'] == 'bombing_point')
+    else if (item['icon'] == 'bombing_point') {
         s = '8'
-    else if (item['icon'] == 'defending_point')
+        if (EnemyColor != item['color']) {
+            EnemyColor = item['color']
+            Cookies.set('EnemyColor', EnemyColor, { expires: "Fri, 31 Dec 9999 23:59:59 GMT" })
+        }
+    }
+    else if (item['icon'] == 'defending_point') {
         s = '9'
+        if (FriendlyColor != item['color']) {
+            FriendlyColor = item['color']
+            Cookies.set('FriendlyColor', FriendlyColor, { expires: "Fri, 31 Dec 9999 23:59:59 GMT" })
+        }
+    }
     else if (item['icon'] == 'respawn_base_tank')
         s = '0'
     else if (item['icon'] == 'respawn_base_fighter')
         s = '.'
     else if (item['icon'] == 'respawn_base_bomber')
         s = ':'
+    else if (item['icon'] == 'Fighter')
+        s = 'D'
+    else if (item['icon'] == 'Assault')
+        s = 'C'
+    else if (item['icon'] == 'Bomber')
+        s = 'B'
     else if (ICONTYPE == 'WT') {
         if (item['icon'] == 'Airdefence')
             s = 'A'
@@ -437,22 +453,17 @@ function draw_map_object(canvas, ctx, item, rotate) {
         else if (item['icon'] == 'SPAA')
             s = 'I'
 
-        else if (item['icon'] == 'Fighter')
-            s = 'D'
-
-        else if (item['icon'] == 'Assault')
-            s = 'C'
-
-        else if (item['icon'] == 'Bomber')
-            s = 'B'
-
         else if (item['icon'] == 'Boat')
             s = 'J'
         else if (item['icon'] == 'Frigate')
             s = 'J'
         else if (item['icon'] == 'MissileDestroyer')
             s = 'J'
-        else if (item['icon'] == 'Boat')
+        else if (item['icon'] == 'AircraftCarrier')
+            s = 'J'
+        else if (item['icon'] == 'LightCruiser')
+            s = 'J'
+        else if (item['icon'] == 'Destroyer')
             s = 'J'
 
         else if (item['icon'] == 'Tracked')
@@ -465,9 +476,88 @@ function draw_map_object(canvas, ctx, item, rotate) {
 
         else if (item['icon'] == 'MediumTank')
             s = 'G'
+        //else
+        //s = item['icon'][0]
+    } else if (ICONTYPE == 'NATO') {
+        //console.log(item['color'], EnemyColor, FriendlyColor)
+        if (item['color'][1] == EnemyColor[1]) {
+            if (item['icon'] == 'Airdefence')
+                s = 'k'
+            else if (item['icon'] == 'Pillbox')
+                s = 'T'
+            else if (item['icon'] == 'Artillery')
+                s = 'a'
 
-        else
-            s = item['icon'][0]
+            else if (item['icon'] == 'SAM')
+                s = 'S'
+            else if (item['icon'] == 'SPAA')
+                s = 'P'
+
+            else if (item['icon'] == 'Boat')
+                s = 'f'
+            else if (item['icon'] == 'Frigate')
+                s = 'b'
+            else if (item['icon'] == 'MissileDestroyer')
+                s = 'c'
+            else if (item['icon'] == 'AircraftCarrier')
+                s = 'l'
+            else if (item['icon'] == 'LightCruiser')
+                s = 'd'
+            else if (item['icon'] == 'Destroyer')
+                s = 'c'
+
+            else if (item['icon'] == 'Tracked')
+                s = "N"
+            else if (item['icon'] == 'Wheeled')
+                s = 'K'
+
+            else if (item['icon'] == 'IFV')
+                s = 'X'
+
+            else if (item['icon'] == 'MediumTank')
+                s = 'N'
+
+            //else
+            //s = item['icon'][0]
+        } else if (item['color'][1] == FriendlyColor[1]) {
+            if (item['icon'] == 'Airdefence')
+                s = ')'
+            else if (item['icon'] == 'Pillbox')
+                s = 'w'
+            else if (item['icon'] == 'Artillery')
+                s = ''
+
+            else if (item['icon'] == 'SAM')
+                s = ''
+            else if (item['icon'] == 'SPAA')
+                s = ''
+
+            else if (item['icon'] == 'Boat')
+                s = ''
+            else if (item['icon'] == 'Frigate')
+                s = ''
+            else if (item['icon'] == 'MissileDestroyer')
+                s = ''
+            else if (item['icon'] == 'AircraftCarrier')
+                s = ''
+            else if (item['icon'] == 'LightCruiser')
+                s = ''
+            else if (item['icon'] == 'Destroyer')
+                s = ''
+
+            else if (item['icon'] == 'Tracked')
+                s = ""
+            else if (item['icon'] == 'Wheeled')
+                s = 'm'
+
+            else if (item['icon'] == 'IFV')
+                s = ''
+
+            else if (item['icon'] == 'MediumTank')
+                s = 'p'
+            else if (item['icon'] == 'AntiTankArtiller')
+                s = 'm'
+        }
     }
 
     var sx = x * map_scale + map_pan[0]
