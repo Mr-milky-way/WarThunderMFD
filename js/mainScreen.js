@@ -29,8 +29,9 @@ function Open() {
     const ipAddress = document.getElementById("ipAddress").value;
     const port = document.getElementById("port").value;
     const iconType = document.getElementById("IconType").value;
+    const UR = document.getElementById("UR").value;
     if (ipAddress && port) {
-        window.location.href = `app/?ip=${ipAddress}&port=${port}&iconType=${iconType}`;
+        window.location.href = `app/?ip=${ipAddress}&port=${port}&iconType=${iconType}&UR=${UR}`;
     } else {
         alert("Please find a client first.");
     }

@@ -519,39 +519,39 @@ function draw_map_object(canvas, ctx, item, rotate) {
 
             //else
             //s = item['icon'][0]
-        } else if (item['color'][1] == FriendlyColor[1]) {
+        } else {
             if (item['icon'] == 'Airdefence')
                 s = ')'
             else if (item['icon'] == 'Pillbox')
                 s = 'w'
             else if (item['icon'] == 'Artillery')
-                s = ''
+                s = '%'
 
             else if (item['icon'] == 'SAM')
-                s = ''
+                s = 'u'
             else if (item['icon'] == 'SPAA')
-                s = ''
+                s = 't'
 
             else if (item['icon'] == 'Boat')
-                s = ''
+                s = '#'
             else if (item['icon'] == 'Frigate')
-                s = ''
+                s = '2'
             else if (item['icon'] == 'MissileDestroyer')
-                s = ''
+                s = '4'
             else if (item['icon'] == 'AircraftCarrier')
-                s = ''
+                s = '*'
             else if (item['icon'] == 'LightCruiser')
-                s = ''
+                s = '!'
             else if (item['icon'] == 'Destroyer')
-                s = ''
+                s = '4'
 
             else if (item['icon'] == 'Tracked')
-                s = ""
+                s = "p"
             else if (item['icon'] == 'Wheeled')
                 s = 'm'
 
             else if (item['icon'] == 'IFV')
-                s = ''
+                s = 'z'
 
             else if (item['icon'] == 'MediumTank')
                 s = 'p'
@@ -1061,7 +1061,7 @@ function init() {
         ).disableSelection()
     */
     if (document.location.protocol != 'file:') {
-        setInterval(updateSlow, 50);
+        setInterval(updateSlow, UR);
         setInterval(updateFast, 25);
     } else {
         local_debug_init()
