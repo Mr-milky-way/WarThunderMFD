@@ -1,5 +1,5 @@
 
-var ports = [8111, 10333]
+var ports = [8111, 9222, 10333]
 async function FindClient() {
     for (let i = 1; i <= 255; i++) {
         for (let j = 1; j <= 255; j++) {

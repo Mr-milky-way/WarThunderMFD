@@ -406,7 +406,7 @@ function draw_map_object(canvas, ctx, item, rotate) {
     ctx.textBaseline = 'middle'
     ctx.textAlign = 'center'
 
-    var s = null
+    var s = null // still need point_of_interest to be implemented also BattleShip
     // These icons will always be the same TMK
     if (item['icon'] == 'Structure')
         s = '5'
@@ -440,6 +440,7 @@ function draw_map_object(canvas, ctx, item, rotate) {
         s = 'C'
     else if (item['icon'] == 'Bomber')
         s = 'B'
+    
     else if (ICONTYPE == 'WT') {
         if (item['icon'] == 'Airdefence')
             s = 'A'
@@ -447,6 +448,8 @@ function draw_map_object(canvas, ctx, item, rotate) {
             s = 'A'
         else if (item['icon'] == 'Artillery')
             s = 'A'
+        else if (item['icon'] == 'AntiTankArtillery')
+                s = "A"
 
         else if (item['icon'] == 'SAM')
             s = 'I'
@@ -487,6 +490,8 @@ function draw_map_object(canvas, ctx, item, rotate) {
                 s = 'T'
             else if (item['icon'] == 'Artillery')
                 s = 'a'
+            else if (item['icon'] == 'AntiTankArtillery')
+                s = 'i'
 
             else if (item['icon'] == 'SAM')
                 s = 'S'
@@ -516,7 +521,8 @@ function draw_map_object(canvas, ctx, item, rotate) {
 
             else if (item['icon'] == 'MediumTank')
                 s = 'N'
-
+            else if (item['icon'] == 'LightTank')
+                s = 'N'
             //else
             //s = item['icon'][0]
         } else {
@@ -555,8 +561,10 @@ function draw_map_object(canvas, ctx, item, rotate) {
 
             else if (item['icon'] == 'MediumTank')
                 s = 'p'
-            else if (item['icon'] == 'AntiTankArtiller')
-                s = 'm'
+            else if (item['icon'] == 'AntiTankArtillery')
+                s = "'"
+            else if (item['icon'] == 'LightTank')
+                s = 'p'
         }
     }
 
