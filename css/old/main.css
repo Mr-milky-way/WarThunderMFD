@@ -1,7 +1,9 @@
 body {
-    background-color: #333;
+    background-color: #000a2c;
     color: #eee;
     font-family: GameSymbols, Tahoma, Verdana, Arial;
+    height: 100%;
+    width: 100%;
 }
 
 #mission-objectives {
@@ -11,36 +13,6 @@ body {
     left: 5px;
     top: 670px;
     width: 640px;
-}
-
-div.objective {
-    /*      border: 1px solid #666;
-      background-color: #444;
-      margin: 8px;
-      padding: 4px;
-*/
-}
-
-/*
-    div#holder.in_progress {
-      background-color: #663;
-    }
-*/
-div#holder.completed {
-    text-decoration: overlie;
-    color: #462;
-}
-
-div#holder.failed {
-    color: #522;
-    text-decoration: line-through;
-}
-
-div.caption {
-    display: table-row;
-    height: 20px;
-    background-color: #555;
-    margin: 0px;
 }
 
 #draghandle {
@@ -104,9 +76,12 @@ div.caption {
 }
 
 #map-canvas {
-    -webkit-user-select: none;
-    -webkit-user-drag: none;
-    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    display: block;
 }
 
 #indicators-root {
