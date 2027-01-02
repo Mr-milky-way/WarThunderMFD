@@ -434,12 +434,12 @@ function draw_map_object(canvas, ctx, item, rotate) {
     var sy = y;
 
     ctx.fillStyle = calcMapObjectColor(item)
-    ctx.lineWidth = 1;
+    ctx.lineWidth = 1/ map_scale;
     ctx.strokeStyle = '#000';
-    ctx.font = 'Bold 24pt Icons'
+    const iconSizePx = 24;
+    ctx.font = `${iconSizePx / map_scale}px Icons`;
     ctx.textBaseline = 'middle'
     ctx.textAlign = 'center'
-    ctx.background = 'black'
 
     var s = null // still need point_of_interest to be implemented also BattleShip
     // These icons will always be the same TMK
@@ -547,6 +547,8 @@ function draw_map_object(canvas, ctx, item, rotate) {
                 s = 'd'
             else if (item['icon'] == 'Destroyer')
                 s = 'c'
+            else if (item['icon'] == 'HeavyCruiser')
+                s = 'Y'
 
             else if (item['icon'] == 'Tracked')
                 s = "N"
@@ -589,6 +591,8 @@ function draw_map_object(canvas, ctx, item, rotate) {
                 s = '!'
             else if (item['icon'] == 'Destroyer')
                 s = '4'
+            else if (item['icon'] == 'HeavyCruiser')
+                s = '1'
 
             else if (item['icon'] == 'Tracked')
                 s = "p"
@@ -632,7 +636,6 @@ function redraw_map(dt) {
 
     if (!map_image.complete || !map_image.naturalWidth) return;
 
-    // Preserve the image's aspect ratio.
     mapBaseScale = Math.max(
         canvas.width / map_image.naturalWidth,
         canvas.height / map_image.naturalHeight
@@ -644,7 +647,6 @@ function redraw_map(dt) {
     mapOffsetX = (canvas.width - drawW) / 2;
     mapOffsetY = (canvas.height - drawH) / 2;
 
-    // Apply zoom and pan to the entire map.
     ctx.setTransform(
         map_scale, 0,
         0, map_scale,
@@ -659,7 +661,6 @@ function redraw_map(dt) {
         drawH
     );
 
-    // Draw everything else using the same map transform.
     drawMapGridScaled(canvas);
 
     if ($.isArray(map_objects)) {
