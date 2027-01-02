@@ -365,7 +365,7 @@ function draw_airfield(canvas, ctx, item) {
     var ex = mapOffsetX + item['ex'] * map_image.naturalWidth * mapBaseScale;
     var ey = mapOffsetY + item['ey'] * map_image.naturalHeight * mapBaseScale;
 
-    ctx.lineWidth = 3.0 * Math.sqrt(map_scale)
+    ctx.lineWidth = 6.0 / map_scale
     ctx.strokeStyle = calcMapObjectColor(item)
     ctx.beginPath()
     ctx.moveTo(sx, sy)
@@ -397,11 +397,11 @@ function draw_player(canvas, ctx, item, dt) {
     }
 
     ctx.fillStyle = '#fff';
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2/ map_scale;
     ctx.strokeStyle = '#333';
     ctx.beginPath()
-    var w = 7.0
-    var l = 25.0
+    var w = 7.0/ map_scale
+    var l = 25.0/ map_scale
     var dx = dir.at(0)
     var dy = dir.at(1)
     var sx = mapOffsetX + x * map_image.naturalWidth * mapBaseScale
